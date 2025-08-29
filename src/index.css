@@ -255,6 +255,15 @@ All colors MUST be HSL.
     stroke-width: 2;
     color: inherit;
   }
+  
+  .shasha {
+    background: #fff;
+    border-radius: 12px;
+    border: solid 1px #e7e7e7;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+    padding: 20px;
+    margin: 20px 0;
+  }
 
   /* Responsive */
   @media (max-width: 1024px) {

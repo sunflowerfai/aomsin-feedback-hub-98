@@ -184,99 +184,103 @@ export const FormSubmissionBlock = () => {
         {/* Charts Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Donut Chart */}
-          <div className="space-y-4">
-            <h3 className="font-kanit text-lg font-semibold text-foreground">ประเภทของสาขา</h3>
-            <div className="h-64">
-              <ResponsiveContainer width="100%" height="100%">
-                <PieChart>
-                  <Pie
-                    data={branchTypeData}
-                    cx="50%"
-                    cy="50%"
-                    innerRadius={60}
-                    outerRadius={90}
-                    paddingAngle={5}
-                    dataKey="value"
-                    label={renderPieLabel}
-                    labelLine={false}
-                  >
-                    {branchTypeData.map((entry, index) => (
-                      <Cell key={`cell-${index}`} fill={entry.color} />
-                    ))}
-                  </Pie>
-                  <Tooltip 
-                    formatter={(value: any) => [`${value}%`, 'สัดส่วน']}
-                    labelFormatter={(label) => `ประเภท: ${label}`}
-                    contentStyle={{
-                      backgroundColor: 'white',
-                      border: '1px solid #E5E7EB',
-                      borderRadius: '8px',
-                      fontFamily: 'Kanit'
-                    }}
-                  />
-                </PieChart>
-              </ResponsiveContainer>
-            </div>
-            <div className="flex justify-center gap-4">
-              {branchTypeData.map((item, index) => (
-                <div key={index} className="flex items-center gap-2">
-                  <div 
-                    className="w-3 h-3 rounded-full"
-                    style={{ backgroundColor: item.color }}
-                  />
-                  <span className="font-kanit text-sm text-muted-foreground">{item.name}</span>
-                </div>
-              ))}
+          <div className="shasha">
+            <div className="space-y-4">
+              <h3 className="font-kanit text-lg font-semibold text-foreground">ประเภทของสาขา</h3>
+              <div className="h-64">
+                <ResponsiveContainer width="100%" height="100%">
+                  <PieChart>
+                    <Pie
+                      data={branchTypeData}
+                      cx="50%"
+                      cy="50%"
+                      innerRadius={60}
+                      outerRadius={90}
+                      paddingAngle={5}
+                      dataKey="value"
+                      label={renderPieLabel}
+                      labelLine={false}
+                    >
+                      {branchTypeData.map((entry, index) => (
+                        <Cell key={`cell-${index}`} fill={entry.color} />
+                      ))}
+                    </Pie>
+                    <Tooltip 
+                      formatter={(value: any) => [`${value}%`, 'สัดส่วน']}
+                      labelFormatter={(label) => `ประเภท: ${label}`}
+                      contentStyle={{
+                        backgroundColor: 'white',
+                        border: '1px solid #E5E7EB',
+                        borderRadius: '8px',
+                        fontFamily: 'Kanit'
+                      }}
+                    />
+                  </PieChart>
+                </ResponsiveContainer>
+              </div>
+              <div className="flex justify-center gap-4">
+                {branchTypeData.map((item, index) => (
+                  <div key={index} className="flex items-center gap-2">
+                    <div 
+                      className="w-3 h-3 rounded-full"
+                      style={{ backgroundColor: item.color }}
+                    />
+                    <span className="font-kanit text-sm text-muted-foreground">{item.name}</span>
+                  </div>
+                ))}
+              </div>
             </div>
           </div>
           
           {/* Bar Chart */}
-          <div className="space-y-4">
-            <h3 className="font-kanit text-lg font-semibold text-foreground">ประเภทการใช้บริการ</h3>
-            <div className="h-64">
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={serviceTypeData} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" opacity={0.5} />
-                  <XAxis 
-                    dataKey="category" 
-                    tick={{ fontSize: 12, fontFamily: 'Kanit' }}
-                    stroke="#6B7280"
-                  />
-                  <YAxis 
-                    tick={{ fontSize: 12, fontFamily: 'Kanit' }}
-                    stroke="#6B7280"
-                  />
-                  <Tooltip 
-                    formatter={(value: any, name: string) => [
-                      `${value} ครั้ง`, 
-                      name === 'current' ? 'เดือนปัจจุบัน' : 'เดือนก่อน'
-                    ]}
-                    labelFormatter={(label) => `หมวด: ${label}`}
-                    contentStyle={{
-                      backgroundColor: 'white',
-                      border: '1px solid #E5E7EB',
-                      borderRadius: '8px',
-                      fontFamily: 'Kanit'
-                    }}
-                  />
-                  <Legend 
-                    wrapperStyle={{ fontFamily: 'Kanit', fontSize: '12px' }}
-                    formatter={(value) => value === 'current' ? 'เดือนปัจจุบัน' : 'เดือนก่อน'}
-                  />
-                  <Bar 
-                    dataKey="previous" 
-                    fill="#D3D3D3" 
-                    radius={[4, 4, 0, 0]}
-                    name="previous"
-                  />
-                  <Bar 
-                    dataKey="current" 
-                    fill="#DF7AB0" 
-                    radius={[4, 4, 0, 0]}
-                    name="current"
-                  />
-                </BarChart>
-              </ResponsiveContainer>
+          <div className="shasha">
+            <div className="space-y-4">
+              <h3 className="font-kanit text-lg font-semibold text-foreground">ประเภทการใช้บริการ</h3>
+              <div className="h-64">
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart data={serviceTypeData} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
+                    <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" opacity={0.5} />
+                    <XAxis 
+                      dataKey="category" 
+                      tick={{ fontSize: 12, fontFamily: 'Kanit' }}
+                      stroke="#6B7280"
+                    />
+                    <YAxis 
+                      tick={{ fontSize: 12, fontFamily: 'Kanit' }}
+                      stroke="#6B7280"
+                    />
+                    <Tooltip 
+                      formatter={(value: any, name: string) => [
+                        `${value} ครั้ง`, 
+                        name === 'current' ? 'เดือนปัจจุบัน' : 'เดือนก่อน'
+                      ]}
+                      labelFormatter={(label) => `หมวด: ${label}`}
+                      contentStyle={{
+                        backgroundColor: 'white',
+                        border: '1px solid #E5E7EB',
+                        borderRadius: '8px',
+                        fontFamily: 'Kanit'
+                      }}
+                    />
+                    <Legend 
+                      wrapperStyle={{ fontFamily: 'Kanit', fontSize: '12px' }}
+                      formatter={(value) => value === 'current' ? 'เดือนปัจจุบัน' : 'เดือนก่อน'}
+                    />
+                    <Bar 
+                      dataKey="previous" 
+                      fill="#D3D3D3" 
+                      radius={[4, 4, 0, 0]}
+                      name="previous"
+                    />
+                    <Bar 
+                      dataKey="current" 
+                      fill="#DF7AB0" 
+                      radius={[4, 4, 0, 0]}
+                      name="current"
+                    />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
             </div>
           </div>
         </div>

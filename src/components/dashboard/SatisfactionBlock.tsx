@@ -262,133 +262,137 @@ export const SatisfactionBlock = () => {
       <CardContent className="space-y-6 p-6 pt-0">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
           {/* Radar Chart */}
-          <div className="space-y-4">
-            <div className="flex items-center justify-between">
-              <h3 className="font-kanit text-lg font-semibold text-foreground">คะแนนเฉลี่ยตามเกณฑ์</h3>
-              <Select 
-                value={selectedRegion}
-                onValueChange={(value) => setSelectedRegion(value as keyof typeof satisfactionDataByRegion | "all")}
-              >
-                <SelectTrigger className="w-[140px] bg-white border border-border rounded-lg text-sm font-kanit">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent className="bg-white border border-border rounded-lg shadow-lg z-50">
-                  <SelectItem value="all" className="font-kanit">เลือกทั้งหมด</SelectItem>
-                  {Object.keys(satisfactionDataByRegion).map((region) => (
-                    <SelectItem key={region} value={region} className="font-kanit">
-                      {region}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-            <div className="relative">
-              {/* Center label */}
-              <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-center z-10">
-                <div className="text-3xl font-bold text-foreground font-kanit">
-                  {averageScore.toFixed(1)}
-                </div>
-                <div className="text-sm text-muted-foreground font-kanit">
-                  คะแนนเฉลี่ย
-                </div>
+          <div className="shasha">
+            <div className="space-y-4">
+              <div className="flex items-center justify-between">
+                <h3 className="font-kanit text-lg font-semibold text-foreground">คะแนนเฉลี่ยตามเกณฑ์</h3>
+                <Select 
+                  value={selectedRegion}
+                  onValueChange={(value) => setSelectedRegion(value as keyof typeof satisfactionDataByRegion | "all")}
+                >
+                  <SelectTrigger className="w-[140px] bg-white border border-border rounded-lg text-sm font-kanit">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent className="bg-white border border-border rounded-lg shadow-lg z-50">
+                    <SelectItem value="all" className="font-kanit">เลือกทั้งหมด</SelectItem>
+                    {Object.keys(satisfactionDataByRegion).map((region) => (
+                      <SelectItem key={region} value={region} className="font-kanit">
+                        {region}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
               </div>
-              <div className="h-80">
-                <ResponsiveContainer width="100%" height="100%">
-                  <RadarChart data={satisfactionCriteria}>
-                    <PolarGrid stroke="#E5E7EB" strokeOpacity={0.5} />
-                    <PolarAngleAxis 
-                      dataKey="criteria" 
-                      tick={{ fontSize: 11, fontFamily: 'Kanit' }}
-                      className="text-muted-foreground"
-                    />
-                    <PolarRadiusAxis 
-                      angle={90} 
-                      domain={[0, 5]} 
-                      tick={{ fontSize: 10, fontFamily: 'Kanit' }}
-                      className="text-muted-foreground"
-                    />
-                    <Radar
-                      name="คะแนน"
-                      dataKey="score"
-                      stroke="#DF7AB0"
-                      fill="#DF7AB0"
-                      fillOpacity={0.3}
-                      strokeWidth={2}
-                      dot={{ r: 4, fill: "#DF7AB0" }}
-                    />
-                  </RadarChart>
-                </ResponsiveContainer>
+              <div className="relative">
+                {/* Center label */}
+                <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 text-center z-10">
+                  <div className="text-3xl font-bold text-foreground font-kanit">
+                    {averageScore.toFixed(1)}
+                  </div>
+                  <div className="text-sm text-muted-foreground font-kanit">
+                    คะแนนเฉลี่ย
+                  </div>
+                </div>
+                <div className="h-80">
+                  <ResponsiveContainer width="100%" height="100%">
+                    <RadarChart data={satisfactionCriteria}>
+                      <PolarGrid stroke="#E5E7EB" strokeOpacity={0.5} />
+                      <PolarAngleAxis 
+                        dataKey="criteria" 
+                        tick={{ fontSize: 11, fontFamily: 'Kanit' }}
+                        className="text-muted-foreground"
+                      />
+                      <PolarRadiusAxis 
+                        angle={90} 
+                        domain={[0, 5]} 
+                        tick={{ fontSize: 10, fontFamily: 'Kanit' }}
+                        className="text-muted-foreground"
+                      />
+                      <Radar
+                        name="คะแนน"
+                        dataKey="score"
+                        stroke="#DF7AB0"
+                        fill="#DF7AB0"
+                        fillOpacity={0.3}
+                        strokeWidth={2}
+                        dot={{ r: 4, fill: "#DF7AB0" }}
+                      />
+                    </RadarChart>
+                  </ResponsiveContainer>
+                </div>
               </div>
             </div>
           </div>
-          
+
           {/* Regional Comparison Bar Chart */}
-          <div className="space-y-4">
-            <div className="flex items-center justify-between">
-              <h3 className="font-kanit text-lg font-semibold text-foreground">เปรียบเทียบคะแนนรายภาค </h3>
-              <Select 
-                value={selectedCategory}
-                onValueChange={setSelectedCategory}
-              >
-                <SelectTrigger className="w-[200px] bg-white border border-border rounded-lg text-sm font-kanit">
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent className="bg-white border border-border rounded-lg shadow-lg z-50">
-                  {Object.keys(categoryMapping).map((category) => (
-                    <SelectItem key={category} value={category} className="font-kanit">
-                      {category}
-                    </SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-            <div className="h-80">
-              <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={barChartData} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" opacity={0.5} />
-                  <XAxis 
-                    dataKey="region" 
-                    tick={{ fontSize: 11, fontFamily: 'Kanit' }}
-                    stroke="#6B7280"
-                    height={60}
-                    angle={-15}
-                  />
-                  <YAxis 
-                    domain={[0, 5]}
-                    tick={{ fontSize: 12, fontFamily: 'Kanit' }}
-                    stroke="#6B7280"
-                  />
-                  <Tooltip 
-                    formatter={(value: any, name: string) => [
-                      `${Number(value).toFixed(1)} คะแนน`, 
-                      name === 'current' ? 'เดือนปัจจุบัน' : 'เดือนก่อน'
-                    ]}
-                    labelFormatter={(label) => `${label}`}
-                    contentStyle={{
-                      backgroundColor: 'white',
-                      border: '1px solid #E5E7EB',
-                      borderRadius: '8px',
-                      fontFamily: 'Kanit'
-                    }}
-                  />
-                  <Legend 
-                    wrapperStyle={{ fontFamily: 'Kanit', fontSize: '12px' }}
-                    formatter={(value) => value === 'current' ? 'เดือนปัจจุบัน' : 'เดือนก่อน'}
-                  />
-                  <Bar 
-                    dataKey="previous" 
-                    fill="#D3D3D3" 
-                    radius={[4, 4, 0, 0]}
-                    name="previous"
-                  />
-                  <Bar 
-                    dataKey="current" 
-                    fill="#DF7AB0" 
-                    radius={[4, 4, 0, 0]}
-                    name="current"
-                  />
-                </BarChart>
-              </ResponsiveContainer>
+          <div className="shasha">
+            <div className="space-y-4">
+              <div className="flex items-center justify-between">
+                <h3 className="font-kanit text-lg font-semibold text-foreground">เปรียบเทียบคะแนนรายภาค </h3>
+                <Select 
+                  value={selectedCategory}
+                  onValueChange={setSelectedCategory}
+                >
+                  <SelectTrigger className="w-[200px] bg-white border border-border rounded-lg text-sm font-kanit">
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent className="bg-white border border-border rounded-lg shadow-lg z-50">
+                    {Object.keys(categoryMapping).map((category) => (
+                      <SelectItem key={category} value={category} className="font-kanit">
+                        {category}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="h-80">
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart data={barChartData} margin={{ top: 20, right: 30, left: 20, bottom: 5 }}>
+                    <CartesianGrid strokeDasharray="3 3" stroke="#E5E7EB" opacity={0.5} />
+                    <XAxis 
+                      dataKey="region" 
+                      tick={{ fontSize: 11, fontFamily: 'Kanit' }}
+                      stroke="#6B7280"
+                      height={60}
+                      angle={-15}
+                    />
+                    <YAxis 
+                      domain={[0, 5]}
+                      tick={{ fontSize: 12, fontFamily: 'Kanit' }}
+                      stroke="#6B7280"
+                    />
+                    <Tooltip 
+                      formatter={(value: any, name: string) => [
+                        `${Number(value).toFixed(1)} คะแนน`, 
+                        name === 'current' ? 'เดือนปัจจุบัน' : 'เดือนก่อน'
+                      ]}
+                      labelFormatter={(label) => `${label}`}
+                      contentStyle={{
+                        backgroundColor: 'white',
+                        border: '1px solid #E5E7EB',
+                        borderRadius: '8px',
+                        fontFamily: 'Kanit'
+                      }}
+                    />
+                    <Legend 
+                      wrapperStyle={{ fontFamily: 'Kanit', fontSize: '12px' }}
+                      formatter={(value) => value === 'current' ? 'เดือนปัจจุบัน' : 'เดือนก่อน'}
+                    />
+                    <Bar 
+                      dataKey="previous" 
+                      fill="#D3D3D3" 
+                      radius={[4, 4, 0, 0]}
+                      name="previous"
+                    />
+                    <Bar 
+                      dataKey="current" 
+                      fill="#DF7AB0" 
+                      radius={[4, 4, 0, 0]}
+                      name="current"
+                    />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
             </div>
           </div>
         </div>
